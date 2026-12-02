@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- កំណត់ភាសាគោលរបស់វេបសាយជាភាសាខ្មែរ (km) -->
+<html lang="km">
+<head>
+  <!-- កំណត់កូដអក្សរ UTF-8 ដើម្បីឱ្យបង្ហាញអក្សរខ្មែរបានត្រឹមត្រូវ មិនបែកពុម្ព -->
+  <meta charset="UTF-8">
+  
+  <!-- កុំលុប៖ ជួយឱ្យវេបសាយបង្ហាញសមាមាត្រត្រឹមត្រូវលើទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- ចំណងជើងដែលបង្ហាញនៅលើ Tab នៃ Browser ខាងលើ -->
+  <title>សាលាអន្តរជាតិ ខេមលីដឺ | CamLeader International Academy</title>
+
+  <!-- ភ្ជាប់ Font អក្សរខ្មែរ (Noto Sans Khmer) និងអង់គ្លេសពី Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- ភ្ជាប់រូបតំណាង (Icons) ដូចជា Facebook, ទូរស័ព្ទ, ម៉ោង ពី Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- ភ្ជាប់ទៅកាន់ឯកសារ style.css សម្រាប់តុបតែងពណ៌ និងទម្រង់ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ប្រអប់ធំគ្របដណ្តប់ទំព័រវេបសាយទាំងមូល -->
+  <div class="page">
+    
+    <!-- ================= របារម៉ឺនុយខាងលើ (NAVBAR) ================= -->
+    <header class="navbar">
+      <!-- ផ្នែក Logo និងឈ្មោះសាលានៅខាងឆ្វេង -->
+      <a class="brand" href="#home" aria-label="CamLeader International Academy">
+        <!-- រូបភាព Logo សាលា (អាចប្តូរឈ្មោះ File នៅត្រង់ src="...") -->
+        <img src="Camleaderlogo.jpg" alt="CamLeader Logo" class="nav-logo">
+        <div class="brand-text">
+          <span class="kh-name">សាលាអន្តរជាតិ ខេមលីដឺ</span>
+          <span class="en-name">CamLeader International Academy</span>
+        </div>
+      </a>
+
+      <!-- ប៊ូតុងបើក/បិទម៉ឺនុយ សម្រាប់អេក្រង់ទូរស័ព្ទ (បញ្ជាដោយ script.js) -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- បញ្ជីម៉ឺនុយ (Tabs) ពេលចុចនឹងរំកិលទៅកាន់ផ្នែកនីមួយៗ (#home, #about...) -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#prices">Prices</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- ប្រអប់ស្វែងរកពាក្យនៅលើទំព័រវេបសាយនេះ -->
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="ស្វែងរកលើទំព័រ..." aria-label="Search this page">
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <!-- ================= ផ្នែកទី ១៖ ផ្ទាំងស្វាគមន៍ធំ (HERO SECTION) ================= -->
+    <main class="hero" id="home">
+      <div class="hero-center">
+        <!-- ប្រអប់ដាក់ Logo សាលានៅចំកណ្តាល -->
+        <div class="center-logo-wrapper">
+          <img src="Camleaderlogo.jpg" alt="CamLeader International Academy Logo" class="center-logo">
+        </div>
+
+        <!-- អក្សរតូចខាងលើចំណងជើង -->
+        <p class="eyebrow">ស៊ី ~ អាយ ~ អេ (C ~ I ~ A)</p>
+
+        <!-- ចំណងជើងធំរបស់សាលា (H1) -->
+        <h1>សាលាអន្តរជាតិ ខេមលីដឺ<br><span>CamLeader International Academy</span></h1>
+
+        <!-- អត្ថបទបរិយាយអំពីការបណ្តុះបណ្តាលរបស់សាលា (Description) -->
+        <p class="description">
+          បណ្តុះមូលដ្ឋានគ្រឹះឱ្យរឹងមាំជាមួយ ភាសាខ្មែរ អង់គ្លេស ចិន និង ជំនាញកុំព្យូទ័រ 
+          (Word, Excel, Powerpoint)​ ក្រោមការបង្រៀនប្រកបដោយគុណភាព យកចិត្តទុកដាក់
+          និងផ្តោតលើការអនុវត្តជាក់ស្តែង ដើម្បីជួយសិស្សឱ្យរីកចម្រើនប្រកបដោយទំនុកចិត្ត។
+        </p>
+
+        <!-- ប៊ូតុងចុចសំខាន់ៗទាំង ២ នៅខាងក្រោម Description -->
+        <div class="hero-actions">
+          <!-- ប៊ូតុងរំកិលចុះទៅផ្នែកទំនាក់ទំនងចុះឈ្មោះ -->
+          <a class="join-button" href="#contact"><i class="fa-solid fa-user-plus"></i> ចុះឈ្មោះចូលរៀន</a>
+          <!-- ប៊ូតុងបើកទៅកាន់ទំព័រ Facebook សាលា (target="_blank" មានន័យថាបើក Tab ថ្មី) -->
+          <a class="fb-button" href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook"></i> ទំព័រ Facebook សាលា
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= ផ្នែកទី ២៖ អំពីសាលា (ABOUT) ================= -->
+    <section class="content-section" id="about">
+      <div class="container">
+        <!-- ក្បាលចំណងជើងផ្នែក About -->
+        <div class="section-header">
+          <span class="section-tag">About Us</span>
+          <h2>អំពីសាលាអន្តរជាតិ ខេមលីដឺ (CIA)</h2>
+        </div>
+        <!-- ប្រអប់អត្ថបទរៀបរាប់អំពីសាលា -->
+        <div class="about-card">
+          <p>
+            <strong>សាលាអន្តរជាតិ ខេមលីដឺ (CamLeader International Academy - ស៊ី~អាយ~អេ)</strong> 
+            គឺជាគ្រឹះស្ថានអប់រំដែលប្តេជ្ញាចិត្តខ្ពស់ក្នុងការកសាងធនធានមនុស្ស និងបណ្តុះបណ្តាលមូលដ្ឋានគ្រឹះចំណេះដឹងយ៉ាងរឹងមាំជូនដល់សិស្សានុសិស្ស។ 
+            យើងផ្តោតសំខាន់លើការបង្រៀនដែលមានគុណភាព វិន័យល្អ ការយកចិត្តទុកដាក់ខ្ពស់ពីលោកគ្រូ-អ្នកគ្រូ និងការអនុវត្តជាក់ស្តែង 
+            ដើម្បីឱ្យសិស្សមានសមត្ថភាពពិតប្រាកដ និងភាពជឿជាក់សម្រាប់ការសិក្សាបន្ត និងអនាគតការងារ។
+          </p>
+          <!-- តំណភ្ជាប់ទៅកាន់ Facebook Page -->
+          <p class="note-link">
+            <i class="fa-brands fa-facebook"></i> តាមដានសកម្មភាពសិក្សា និងព័ត៌មានថ្មីៗរបស់សាលា៖ 
+            <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer">facebook.com/sophea2012</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ផ្នែកទី ៣៖ កម្មវិធីសិក្សា និងសេវាកម្ម (SERVICES) ================= -->
+    <section class="content-section alt-bg" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Services</span>
+          <h2>កម្មវិធីបណ្តុះបណ្តាលរបស់សាលា</h2>
+        </div>
+        <!-- បញ្ជីកាតមុខវិជ្ជាទាំង ៤ (រៀបជាជួរឈរស្វ័យប្រវត្តិ) -->
+        <div class="cards-grid">
+          <!-- កាតទី ១៖ ភាសាខ្មែរ -->
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+            <h3>ភាសាខ្មែរ (Khmer)</h3>
+            <p>ពង្រឹងមូលដ្ឋានគ្រឹះអំណាន សំណេរ អក្ខរាវិរុទ្ធ និងវេយ្យាករណ៍ខ្មែរឱ្យបានត្រឹមត្រូវ និងច្បាស់លាស់។</p>
+          </div>
+          <!-- កាតទី ២៖ ភាសាអង់គ្លេស -->
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-language"></i></div>
+            <h3>ភាសាអង់គ្លេស (English)</h3>
+            <p>បណ្តុះបណ្តាលទាំង ៤ ជំនាញ (ស្តាប់ និយាយ អាន សរសេរ) សម្រាប់កុមារ និងសិស្សទូទៅប្រកបដោយទំនុកចិត្ត។</p>
+          </div>
+          <!-- កាតទី ៣៖ ភាសាចិន -->
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-torii-gate"></i></div>
+            <h3>ភាសាចិន (Chinese)</h3>
+            <p>សិក្សាការសន្ទនា ការអាន និងការសរសេរអក្សរចិនពីកម្រិតដំបូង រហូតដល់អាចប្រើប្រាស់ប្រាស្រ័យទាក់ទងបានល្អ។</p>
+          </div>
+          <!-- កាតទី ៤៖ កុំព្យូទ័រ -->
+          <div class="info-card">
+            <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3>ជំនាញកុំព្យូទ័ររដ្ឋបាល</h3>
+            <p>បង្រៀនអនុវត្តផ្ទាល់លើកម្មវិធីការិយាល័យសំខាន់ៗរួមមាន <strong>Microsoft Word, Excel, និង PowerPoint</strong>។</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ផ្នែកទី ៤៖ តម្លៃសិក្សា (PRICES) ================= -->
+    <section class="content-section" id="prices">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Tuition Fees</span>
+          <h2>តម្លៃសិក្សា និងវគ្គសិក្សា</h2>
+        </div>
+        <!-- បញ្ជីកាតតម្លៃសិក្សាទាំង ៣ -->
+        <div class="cards-grid three-cols">
+          <!-- កាតតម្លៃទី ១៖ វគ្គភាសា -->
+          <div class="price-card">
+            <h3>វគ្គភាសា (ខ្មែរ / អង់គ្លេស / ចិន)</h3>
+            <p class="price-tag">តម្លៃសមរម្យ <span>/ វគ្គ ឬ ខែ</span></p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> មានថ្នាក់រៀនពេលព្រឹក រសៀល និងល្ងាច</li>
+              <li><i class="fa-solid fa-check"></i> ការយកចិត្តទុកដាក់ខ្ពស់តាមកម្រិតសិស្ស</li>
+              <li><i class="fa-solid fa-check"></i> មានការផ្តល់ជូនពិសេសសម្រាប់ការចុះឈ្មោះជាក្រុម</li>
+            </ul>
+            <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer" class="card-btn">សាកសួរតម្លៃលម្អិត</a>
+          </div>
+
+          <!-- កាតតម្លៃទី ២៖ វគ្គកុំព្យូទ័រ (ដាក់ស៊ុមលេចធ្លោ featured) -->
+          <div class="price-card featured">
+            <span class="badge">ពេញនិយម</span>
+            <h3>វគ្គជំនាញកុំព្យូទ័រ (Office)</h3>
+            <p class="price-tag">Word • Excel • PowerPoint</p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> អនុវត្តផ្ទាល់ ១០០% លើកុំព្យូទ័រ</li>
+              <li><i class="fa-solid fa-check"></i> ចេះរៀបចំឯកសារ តារាងគណនា និងបទបង្ហាញ</li>
+              <li><i class="fa-solid fa-check"></i> ផ្តល់វិញ្ញាបនបត្របញ្ជាក់ការសិក្សាពេលបញ្ចប់វគ្គ</li>
+            </ul>
+            <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer" class="card-btn">សាកសួរតម្លៃលម្អិត</a>
+          </div>
+
+          <!-- កាតតម្លៃទី ៣៖ វគ្គបំប៉នពិសេស -->
+          <div class="price-card">
+            <h3>វគ្គបំប៉នពិសេស &amp; វិស្សមកាល</h3>
+            <p class="price-tag">សិក្សាពេញម៉ោង / ក្រៅម៉ោង</p>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> ពង្រឹងចំណេះដឹងទូទៅ និងភាសាបរទេស</li>
+              <li><i class="fa-solid fa-check"></i> បរិយាកាសសិក្សាល្អ មានសុវត្ថិភាព</li>
+              <li><i class="fa-solid fa-check"></i> ទំនាក់ទំនងផ្ទាល់តាមទំព័រ Facebook សាលា</li>
+            </ul>
+            <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer" class="card-btn">សាកសួរតម្លៃលម្អិត</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ផ្នែកទី ៥៖ ទំនាក់ទំនង និងប្រអប់ LOGIN (CONTACT) ================= -->
+    <section class="content-section alt-bg" id="contact">
+      <div class="container contact-grid">
+        <!-- ផ្នែកខាងឆ្វេង៖ ព័ត៌មានទំនាក់ទំនងរបស់សាលា -->
+        <div class="contact-info">
+          <span class="section-tag">Contact Us</span>
+          <h2>ទំនាក់ទំនងសាលាអន្តរជាតិ ខេមលីដឺ</h2>
+          <p>
+            សម្រាប់ព័ត៌មានលម្អិតអំពីការចុះឈ្មោះចូលរៀន កាលវិភាគសិក្សា និងតម្លៃសិក្សា 
+            មាតាបិតា និងសិស្សានុសិស្សអាចទំនាក់ទំនងមកកាន់សាលាដោយផ្ទាល់តាមរយៈប្រអប់សារ Facebook ឬទម្រង់ខាងស្តាំ៖
+          </p>
+          <ul class="contact-list">
+            <li>
+              <i class="fa-brands fa-facebook"></i>
+              <div>
+                <strong>Facebook Page:</strong><br>
+                <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer">https://www.facebook.com/sophea2012</a>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>តេលេក្រាម Telegram:</strong><br>
+                <a href="https://t.me/CamleaderInternationalAcademy" target="_blank" rel="noopener noreferrer">@CamleaderInternationalAcademy</a>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>ម៉ោងធ្វើការ:</strong><br>
+                ចន្ទ - សៅរ៍ (ព្រឹក ៧:៣០ - ១១:៣០ | រសៀល ១:៣០ - ៧:៣០)
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>ទីតាំងសាលា:</strong><br>
+                <a href="https://maps.app.goo.gl/M9Mo4EbT1ZzcHbKG7" target="_blank" rel="noopener noreferrer">CamleaderGooglemap</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ផ្នែកខាងស្តាំ៖ ប្រអប់ចូលប្រើប្រាស់ (Login Card) -->
+        <aside class="login-card">
+          <h2>ចូលប្រើប្រាស់ / ចុះឈ្មោះ</h2>
+          <!-- ទម្រង់បំពេញ Email និង Password (បច្ចុប្បន្នជា Demo) -->
+          <form id="loginForm">
+            <label class="sr-only" for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="បញ្ចូលអ៊ីមែល (Email)" required>
+            <label class="sr-only" for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="បញ្ចូលលេខសម្ងាត់ (Password)" required minlength="6">
+            <button class="login-button" type="submit">ចូលប្រើប្រាស់ (Login)</button>
+          </form>
+
+          <p class="signup">មិនទាន់មានគណនីមែនទេ?<br><a href="#signup" id="signupLink">ចុះឈ្មោះទីនេះ</a></p>
+          <p class="login-with">ទំនាក់ទំនងតាមបណ្តាញសង្គម</p>
+
+          <!-- រូបតំណាងបណ្តាញសង្គមខាងក្រោមប្រអប់ Login -->
+          <div class="social-links" aria-label="Social media links">
+            <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://t.me/CamleaderInternationalAcademy" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://www.youtube.com/@leadinternationalkhmertrai1533" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+          <!-- កន្លែងបង្ហាញសារជូនដំណឹងពេលចុចប៊ូតុង Login ឬ Sign up -->
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= ផ្នែកខាងក្រោមបង្អស់ (FOOTER) ================= -->
+    <footer>
+      <span>សាលាអន្តរជាតិ ខេមលីដឺ (CamLeader International Academy)</span> — បណ្តុះមូលដ្ឋានគ្រឹះ ឆ្ពោះទៅរកភាពជោគជ័យ!
+    </footer>
+  </div>
+
+  <!-- ភ្ជាប់ឯកសារ script.js ដើម្បីឱ្យប៊ូតុង និងមុខងារចុចដំណើរការ -->
+  <script src="script.js"></script>
+</body>
+</html>
