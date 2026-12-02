@@ -143,9 +143,12 @@ h1 span { color: var(--orange); } /* ពណ៌របស់ពាក្យ "Devel
 .description {
   max-width: 470px;
   color: #f0f2f5;
-  font-size: 14px; /* កែទំហំអក្សរខ្លឹមសារពិពណ៌នា */
-  line-height: 1.8; /* កែគម្លាតបន្ទាត់ */
+  /* ដាក់ Font ខ្មែរមុន ហើយបន្តដោយ Inter / sans-serif សម្រាប់អង់គ្លេស */
+  font-family: "Noto Sans Khmer", "Inter", Arial, sans-serif;
+  font-size: 15px;      /* អក្សរខ្មែរគួរដាក់ 15px–16px ទើបស្រួលអាន */
+  line-height: 1.9;     /* គម្លាតបន្ទាត់ខ្មែរគួរដាក់ 1.85–2 ដើម្បីកុំឱ្យជើងអក្សរប៉ះគ្នា */
   margin-bottom: 25px;
+}
 }
 .join-button {
   display: inline-block;
