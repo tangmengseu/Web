@@ -1,0 +1,263 @@
+/* ==========================================================
+   MENGSEU WEBSITE — CSS CUSTOMIZATION GUIDE
+   Edit values in this file to change colors, sizing, spacing,
+   background image, and responsive layout.
+   ========================================================== */
+
+/* Small set of reusable colors. Change these to recolor the site. */
+:root {
+  --orange: #ff7900;       /* Main accent color: buttons, logo, highlights */
+  --orange-dark: #e96800;  /* Button hover color */
+  --ink: #07111b;          /* Dark base color */
+  --white: #fff;
+}
+
+/* Makes navigation links scroll smoothly to their sections. */
+html { scroll-behavior: smooth; }
+
+* {
+  box-sizing: border-box; /* Makes width/height calculations easier */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh; /* At least the height of the browser window */
+  color: var(--white);
+  font-family: "Inter", Arial, sans-serif; /* CHANGE the main font here */
+  background: #07111b;
+}
+
+/* MAIN BACKGROUND AREA */
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* BACKGROUND IMAGE SETTINGS:
+     1) Replace the URL inside url("...") with your own image URL.
+     2) "center" controls which part of the picture stays in view.
+        Try "top center", "center center", or "bottom center".
+     3) "cover" scales the image to fill the whole area. It may crop
+        some edges, but avoids empty spaces. This is usually best.
+     4) For the whole image to fit without cropping, use "contain"
+        instead of "cover"; empty spaces may appear.
+     5) To make the image seem larger, try background-size: 115% auto;
+        To make it smaller, try background-size: 90% auto.
+        If you use a separate background-size property, remove "/ cover"
+        from the background shorthand below first.
+     6) The dark linear-gradient layers make white text easier to read.
+        Use smaller alpha numbers (e.g. .35) for a brighter image,
+        or larger numbers (e.g. .75) for a darker image.
+  */
+  background:
+    linear-gradient(90deg, rgba(3, 11, 20, .86) 0%, rgba(3, 11, 20, .50) 52%, rgba(3, 11, 20, .62) 100%),
+    linear-gradient(0deg, rgba(3, 11, 20, .35), rgba(3, 11, 20, .15)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90") center / cover no-repeat;
+}
+
+.navbar {
+  width: min(1180px, calc(100% - 48px)); /* Maximum width; side margins on smaller screens */
+  min-height: 70px; /* Increase this to make the top bar taller */
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px; /* Space between logo, links, and search */
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo {
+  color: var(--orange);
+  text-decoration: none;
+  font-size: 27px; /* CHANGE logo size here */
+  font-weight: 800;
+  letter-spacing: -.8px;
+  white-space: nowrap;
+}
+.logo span { font-size: 10px; vertical-align: top; margin-left: 2px; }
+
+.nav-links { display: flex; align-items: center; gap: clamp(14px, 2.1vw, 30px); }
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 11px; /* CHANGE navigation text size here */
+  font-weight: 700;
+  transition: color .2s ease;
+}
+.nav-links a:hover, .nav-links a:focus { color: var(--orange); }
+
+.search {
+  display: flex;
+  height: 38px; /* CHANGE search bar height here */
+  flex: 0 1 270px;
+  min-width: 185px;
+}
+.search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px; /* Space inside search input */
+  color: white;
+  background: rgba(0,0,0,.42);
+  border: 1px solid var(--orange);
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+}
+.search input::placeholder { color: #ddd; }
+.search button, .join-button, .login-button {
+  border: 0;
+  background: var(--orange);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.search button { padding: 0 16px; border-radius: 0 4px 4px 0; }
+.search button:hover, .join-button:hover, .login-button:hover { background: var(--orange-dark); }
+
+/* Hidden on desktop; shown on small screens in the mobile media query. */
+.menu-toggle { display: none; }
+
+.hero {
+  width: min(1180px, calc(100% - 48px));
+  min-height: min(680px, calc(100vh - 100px)); /* Main section height */
+  margin: 0 auto;
+  display: grid;
+
+  /* Desktop layout: text column + login card column.
+     Change 330px to make the login column wider/narrower.
+     Change the gap value to adjust space between columns.
+  */
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: center;
+  gap: 70px;
+  padding: 54px 0 76px; /* Top/bottom space around the hero content */
+}
+
+.hero-copy { max-width: 590px; }
+.eyebrow {
+  margin-bottom: 12px;
+  color: #ffd0a8;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+h1 {
+  font-family: "Playfair Display", Georgia, serif; /* Heading font */
+  font-size: clamp(38px, 5vw, 62px); /* Min, flexible size, max */
+  line-height: 1.1; /* Space between heading lines */
+  letter-spacing: .3px;
+  margin-bottom: 18px;
+}
+h1 span { color: var(--orange); } /* Orange part of the main heading */
+.description {
+  max-width: 470px;
+  color: #f0f2f5;
+  font-size: 14px; /* CHANGE description text size here */
+  line-height: 1.8; /* CHANGE line spacing here */
+  margin-bottom: 25px;
+}
+.join-button {
+  display: inline-block;
+  padding: 13px 32px; /* First number = vertical, second = horizontal padding */
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .4px;
+}
+.join-button:hover { transform: translateY(-2px); }
+
+/* LOGIN PANEL */
+.login-card {
+  width: 100%;
+  padding: 25px 24px 20px; /* Inside spacing: top, left/right, bottom */
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 10px; /* Increase for rounder corners */
+  background: rgba(3, 11, 17, .91); /* Last number controls transparency: 0 to 1 */
+  box-shadow: 0 18px 45px rgba(0,0,0,.3);
+  backdrop-filter: blur(8px);
+}
+.login-card h2 {
+  color: var(--orange);
+  background: white;
+  text-align: center;
+  font-size: 18px; /* Login Here heading size */
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 21px;
+}
+.login-card form { display: grid; gap: 15px; }
+.login-card input {
+  width: 100%;
+  padding: 11px 2px;
+  color: white;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--orange);
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+.login-card input::placeholder { color: #e4e4e4; }
+.login-card input:focus { border-bottom-color: white; }
+.login-button { padding: 12px; border-radius: 5px; font-size: 14px; margin-top: 4px; }
+.signup, .login-with { text-align: center; font-size: 12px; line-height: 1.8; }
+.signup { margin-top: 17px; }
+.signup a { color: var(--orange); text-decoration: none; font-weight: 700; }
+.signup a:hover { text-decoration: underline; }
+.login-with { margin-top: 13px; margin-bottom: 10px; }
+.social-links { display: flex; justify-content: center; gap: 20px; }
+.social-links a { color: white; font-size: 20px; transition: color .2s, transform .2s; }
+.social-links a:hover { color: var(--orange); transform: translateY(-2px); }
+.form-message { color: #ffd0a8; text-align: center; font-size: 12px; line-height: 1.5; margin-top: 12px; }
+
+/* Screen-reader-only labels improve accessibility without changing the design. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+footer {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 18px 0 24px;
+  color: rgba(255,255,255,.72);
+  font-size: 12px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+footer span { color: var(--orange); font-weight: 800; }
+
+/* TABLET: adjust columns and navigation when screen width is 900px or less. */
+@media (max-width: 900px) {
+  .navbar { flex-wrap: wrap; padding: 16px 0; gap: 16px; }
+  .nav-links { order: 3; width: 100%; justify-content: center; }
+  .search { margin-left: auto; }
+  .hero { gap: 30px; grid-template-columns: minmax(0, 1fr) 300px; }
+  h1 { font-size: clamp(36px, 5vw, 48px); }
+}
+
+/* MOBILE: change this breakpoint to choose when the phone layout starts. */
+@media (max-width: 680px) {
+  .navbar, .hero, footer { width: min(100% - 32px, 520px); }
+  .navbar { display: grid; grid-template-columns: 1fr auto; }
+  .menu-toggle {
+    display: block;
+    justify-self: end;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: 18px;
+  }
+  .nav-links { display: none; grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 6px; border-top: 1px solid rgba(255,255,255,.1); }
+  .search { grid-column: 1 / -1; width: 100%; min-width: 0; margin: 0; }
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0; }
+  .hero-copy { text-align: center; margin: 0 auto; }
+  .description { margin-left: auto; margin-right: auto; }
+  .login-card { max-width: 360px; margin: 0 auto; }
+  h1 { font-size: clamp(38px, 10vw, 52px); }
+}

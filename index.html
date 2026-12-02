@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- IMPORTANT: This makes the page fit phones, tablets, and computers. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CHANGE THE TEXT HERE to change the browser tab title. -->
+  <title>Mengseu Website | Web Design &amp; Development</title>
+
+  <!-- CSS file controls the website's appearance. -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Online fonts and icons: an internet connection is needed for these. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div class="page">
+    <header class="navbar">
+      <!-- CHANGE THIS TEXT to update the logo/website name. -->
+      <a class="logo" href="#home" aria-label="Mengseu Website home">Mengseu<span>®</span></a>
+
+      <!-- Mobile menu button; JavaScript opens and closes the menu. -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Edit the labels or #section links to change the navigation menu. -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#design">Design</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Search is a front-end demo that looks for text already on this page. -->
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Type to Search" aria-label="Search this page">
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main class="hero" id="home">
+      <section class="hero-copy" id="about">
+        <p class="eyebrow">Learn something creative</p>
+
+        <!-- CHANGE these heading words to describe your own website/business. -->
+        <h1>Web Design &amp;<br><span>Development</span><br>Course</h1>
+
+        <!-- CHANGE this paragraph to your own introduction. -->
+        <p class="description">
+          Web design is a specialisation of the design stream. They also use HTML,
+          CSS, WYSIWYG editing software, markup validators and more to create
+          beautiful websites.
+        </p>
+
+        <!-- Change #contact if you want this button to go to another section/page. -->
+        <a class="join-button" href="#contact">JOIN US</a>
+      </section>
+
+      <aside class="login-card" id="contact">
+        <h2>Login Here</h2>
+        <form id="loginForm">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Enter Email Here" required>
+          <label class="sr-only" for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Enter Password Here" required minlength="6">
+          <button class="login-button" type="submit">Login</button>
+        </form>
+
+        <p class="signup">Don't have an account?<br><a href="#signup" id="signupLink">Sign up here</a></p>
+        <p class="login-with">Log in with</p>
+
+        <!-- Change each href to your own social profile URL. -->
+        <div class="social-links" aria-label="Social media links">
+          <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.google.com/" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+          <a href="https://www.skype.com/" aria-label="Skype"><i class="fa-brands fa-skype"></i></a>
+        </div>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </aside>
+    </main>
+
+    <!-- Change this footer text to your own message. -->
+    <footer id="services"><span>Mengseu</span> — Learn, design, and build something great.</footer>
+  </div>
+
+  <!-- JavaScript controls interactive features. Keep this near the end of body. -->
+  <script src="script.js"></script>
+</body>
+</html>
