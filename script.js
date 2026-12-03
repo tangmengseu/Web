@@ -48,9 +48,14 @@ searchForm.addEventListener("submit", (event) => {
   }
 });
 
-/* ៤. មុខងារពេលចុចប៊ូតុង Login (បច្ចុប្បន្នជាទម្រង់សាកល្បង Demo) */
-loginForm.addEventListener("submit", (event) => {
+
+/* ៤. Login with Cloudflare D1 Database */
+
+const API_URL = "https://web-api.mengsuetang.workers.dev";
+
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -58,8 +63,51 @@ loginForm.addEventListener("submit", (event) => {
     formMessage.textContent = "សូមបញ្ចូលអ៊ីមែល និងលេខសម្ងាត់របស់អ្នក។";
     return;
   }
-  formMessage.textContent = "នេះជាទម្រង់សាកល្បង (Demo)។ សូមទាក់ទងទំព័រ Facebook សាលាដើម្បីចុះឈ្មោះផ្ទាល់។";
+
+  formMessage.textContent = "កំពុងពិនិត្យគណនីរបស់អ្នក...";
+
+  const loginButton = loginForm.querySelector('button[type="submit"]');
+
+  if (loginButton) loginButton.disabled = true;
+
+  try {
+    const response = await fetch(`${API_URL}/api/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      formMessage.textContent =
+        "អ៊ីមែល ឬលេខសម្ងាត់មិនត្រឹមត្រូវទេ។ សូមព្យាយាមម្ដងទៀត។";
+      return;
+    }
+
+    // Save login session for this browser tab
+    sessionStorage.setItem("authToken", data.token);
+    sessionStorage.setItem("authUser", JSON.stringify(data.user));
+
+    formMessage.textContent =
+      `សូមស្វាគមន៍ ${data.user.name}! អ្នកបានចូលគណនីជោគជ័យ។`;
+
+  } catch (error) {
+    console.error("LOGIN ERROR:", error);
+
+    formMessage.textContent =
+      "មានបញ្ហាក្នុងការភ្ជាប់ប្រព័ន្ធ។ សូមព្យាយាមម្ដងទៀត។";
+
+  } finally {
+    if (loginButton) loginButton.disabled = false;
+  }
 });
+
 
 /* ៥. មុខងារពេលចុចលើពាក្យ "ចុះឈ្មោះទីនេះ" (Sign up) */
 signupLink.addEventListener("click", (event) => {
