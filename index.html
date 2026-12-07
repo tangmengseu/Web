@@ -246,29 +246,76 @@
           </ul>
         </div>
 
-        <!-- ផ្នែកខាងស្តាំ៖ ប្រអប់ចូលប្រើប្រាស់ (Login Card) -->
-        <aside class="login-card">
+        <!-- ផ្នែកខាងស្តាំ៖ ចុះឈ្មោះ និងចូលប្រើប្រាស់ដោយ Email OTP -->
+        <aside class="login-card" id="studentAccessCard">
           <h2>ចូលប្រើប្រាស់ / ចុះឈ្មោះ</h2>
-          <!-- ទម្រង់បំពេញ Email និង Password (បច្ចុប្បន្នជា Demo) -->
-          <form id="loginForm">
-            <label class="sr-only" for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="បញ្ចូលអ៊ីមែល (Email)" required>
-            <label class="sr-only" for="password">Password</label>
-            <input id="password" name="password" type="password" placeholder="បញ្ចូលលេខសម្ងាត់ (Password)" required minlength="6">
-            <button class="login-button" type="submit">ចូលប្រើប្រាស់ (Login)</button>
-          </form>
 
-          <p class="signup">មិនទាន់មានគណនីមែនទេ?<br><a href="#signup" id="signupLink">ចុះឈ្មោះទីនេះ</a></p>
+          <div id="accessForms">
+            <div class="auth-switch" aria-label="ជ្រើសរើសមុខងារ">
+              <button type="button" class="auth-tab active" id="showLogin">ចូលប្រើប្រាស់</button>
+              <button type="button" class="auth-tab" id="showRegister">ចុះឈ្មោះថ្មី</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+              <label for="loginEmail">អ៊ីមែល (Email)</label>
+              <input id="loginEmail" name="email" type="email" placeholder="បញ្ចូលអ៊ីមែលរបស់អ្នក" autocomplete="email" required>
+              <button class="login-button" type="submit">ផ្ញើលេខកូដចូល (Send OTP)</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" hidden>
+              <label for="registerName">ឈ្មោះពេញ (Full name)</label>
+              <input id="registerName" name="name" type="text" maxlength="100" autocomplete="name" placeholder="បញ្ចូលឈ្មោះពេញ" required>
+
+              <label for="registerEmail">អ៊ីមែល (Email)</label>
+              <input id="registerEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="បញ្ចូលអ៊ីមែល" required>
+
+              <label for="registerPhone">លេខទូរស័ព្ទ (Phone)</label>
+              <input id="registerPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="បញ្ចូលលេខទូរស័ព្ទ" required>
+
+              <label for="educationLevel">កម្រិតសិក្សា (Education level)</label>
+              <input id="educationLevel" name="educationLevel" type="text" maxlength="100" placeholder="ឧ. បឋមសិក្សា / មធ្យមសិក្សា" required>
+
+              <label for="classLanguage">ភាសាដែលចង់សិក្សា (Class language)</label>
+              <select id="classLanguage" name="classLanguage" required>
+                <option value="">ជ្រើសរើសភាសា</option>
+                <option value="Khmer">ខ្មែរ (Khmer)</option>
+                <option value="English">អង់គ្លេស (English)</option>
+                <option value="Chinese">ចិន (Chinese)</option>
+                <option value="Computer">កុំព្យូទ័រ (Computer)</option>
+              </select>
+
+              <button class="login-button" type="submit">ចុះឈ្មោះ និងផ្ញើកូដ</button>
+            </form>
+
+            <form id="otpForm" class="auth-form" hidden>
+              <p id="otpInstructions">សូមបញ្ចូលលេខកូដ ៦ ខ្ទង់ដែលបានផ្ញើទៅអ៊ីមែលរបស់អ្នក។</p>
+              <label for="otpCode">លេខកូដផ្ទៀងផ្ទាត់ (6-digit OTP)</label>
+              <input id="otpCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+              <button class="login-button" type="submit">ផ្ទៀងផ្ទាត់ (Verify)</button>
+              <button class="auth-secondary" type="button" id="resendCode">ផ្ញើកូដម្ដងទៀត</button>
+              <button class="auth-secondary" type="button" id="backToEmail">ត្រឡប់ក្រោយ</button>
+            </form>
+          </div>
+
+          <div id="studentDashboard" class="student-dashboard" hidden>
+            <h3>សូមស្វាគមន៍!</h3>
+            <p id="studentName"></p>
+            <dl class="student-details">
+              <div><dt>Email</dt><dd id="studentEmail"></dd></div>
+              <div><dt>Phone</dt><dd id="studentPhone"></dd></div>
+              <div><dt>Education</dt><dd id="studentEducation"></dd></div>
+              <div><dt>Class</dt><dd id="studentLanguage"></dd></div>
+            </dl>
+            <button class="login-button" type="button" id="logoutButton">ចាកចេញ (Logout)</button>
+          </div>
+
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
           <p class="login-with">ទំនាក់ទំនងតាមបណ្តាញសង្គម</p>
-
-          <!-- រូបតំណាងបណ្តាញសង្គមខាងក្រោមប្រអប់ Login -->
           <div class="social-links" aria-label="Social media links">
             <a href="https://www.facebook.com/sophea2012" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
             <a href="https://t.me/CamleaderInternationalAcademy" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
             <a href="https://www.youtube.com/@leadinternationalkhmertrai1533" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
           </div>
-          <!-- កន្លែងបង្ហាញសារជូនដំណឹងពេលចុចប៊ូតុង Login ឬ Sign up -->
-          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
         </aside>
       </div>
     </section>
